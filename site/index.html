@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Pluma: navegador leve para Windows</title>
+  <meta name="description" content="Um navegador que libera a memória das abas paradas e bloqueia anúncios e rastreadores. Grátis, um arquivo só, sem instalar.">
+  <link rel="icon" type="image/svg+xml" href="img/logo.svg">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <div class="abertura">
+    <header class="faixa topo">
+      <span class="marca"><img src="img/logo.svg" alt="" width="32" height="32">Pluma</span>
+      <nav aria-label="Principal">
+        <a href="#memoria">Memória</a>
+        <a href="#recursos">Recursos</a>
+        <a href="#perguntas">Dúvidas</a>
+      </nav>
+    </header>
+    <main id="conteudo" class="faixa chamada">
+      <h1>O navegador que devolve a memória do seu PC</h1>
+      <p class="resumo">O Pluma põe para dormir as abas que você não está usando e bloqueia anúncios e rastreadores. É um arquivo só: baixe e abra.</p>
+      <p class="acao">
+        <a class="botao" href="{{BAIXAR}}">Baixar para Windows</a>
+        <span>Versão {{VERSAO}}, {{TAMANHO}}<br>Windows 10 e 11, 64 bits. Grátis.</span>
+      </p>
+    </main>
+    <figure class="faixa foto">
+      <img src="img/pluma.webp" width="1264" height="788" alt="Pluma aberto com quatro abas da Wikipédia; a página na tela é o artigo sobre penas.">
+    </figure>
+  </div>
+
+  <section id="memoria" class="faixa dupla">
+    <div>
+      <h2>Dez abas abertas, menos memória</h2>
+      <p>Uma aba esquecida em qualquer navegador continua ocupando espaço. No Pluma ela é congelada e, se seguir parada, liberada. Quando você volta, a página recarrega.</p>
+      <p>Abas com som, chamada, microfone, tela compartilhada ou texto que você começou a digitar não dormem.</p>
+    </div>
+    <table>
+      <caption>Memória ocupada com os mesmos 10 sites</caption>
+      <tbody>
+        <tr class="nosso"><th scope="row">Pluma, abas paradas dormindo</th><td>442 MB</td></tr>
+        <tr class="nosso"><th scope="row">Pluma, tudo carregado</th><td>1.225 MB</td></tr>
+        <tr><th scope="row">Edge 159</th><td>1.919 MB</td></tr>
+        <tr><th scope="row">Chrome 140</th><td>2.853 MB</td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="2">Medido em dezembro de 2026 num PC com 16 GB, numa versão anterior do Pluma. Edge e Chrome estavam sem bloqueador de anúncios, o que aumenta o consumo deles. O resultado muda conforme os sites.</td></tr></tfoot>
+    </table>
+  </section>
+
+  <section id="recursos" class="recursos">
+    <div class="faixa">
+      <h2>O que já vem nele</h2>
+      <dl>
+        <div><dt>Bloqueador de anúncios</dt><dd>Usa as listas EasyList, uBlock Origin e AdGuard, atualizadas pela internet. Dá para desligar em um site só.</dd></div>
+        <div><dt>Espaços</dt><dd>Separe trabalho e pessoal, cada um com as próprias abas e, se quiser, os próprios logins.</dd></div>
+        <div><dt>Tela dividida</dt><dd>Duas páginas lado a lado na mesma janela.</dd></div>
+        <div><dt>Modo leitura</dt><dd>Só o texto e as imagens do artigo, no tamanho de letra que você preferir.</dd></div>
+        <div><dt>Senhas guardadas no PC</dt><dd>Cifradas pela sua conta do Windows. Para ver uma senha, ele pede o PIN, o rosto ou a digital.</dd></div>
+        <div><dt>Traga o que você já usa</dt><dd>Importa favoritos do Chrome, Edge, Firefox, Brave e Opera, e senhas por arquivo CSV.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="perguntas" class="faixa dupla">
+    <h2>Antes de baixar</h2>
+    <div>
+      <details open>
+        <summary>O Windows avisou que o programa é desconhecido</summary>
+        <p>O aviso aparece porque o Pluma é novo e ainda não tem assinatura digital paga. Confira o código do arquivo, logo abaixo. Se for igual, clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>.</p>
+      </details>
+      <details open>
+        <summary>Como sei que o arquivo é o verdadeiro?</summary>
+        <p>Abra o PowerShell na pasta do download e rode:</p>
+        <pre><code>Get-FileHash .\Pluma.exe</code></pre>
+        <p>O resultado tem de ser este código, com letras maiúsculas ou minúsculas:</p>
+        <pre><code>{{SHA256}}</code></pre>
+        <p>O programa é compilado pelo GitHub a partir do <a href="https://github.com/MuriloMFS/pluma">código público</a>.</p>
+      </details>
+      <details>
+        <summary>Como instalo, atualizo e apago?</summary>
+        <p>Não há instalador. Crie uma pasta para o <code>Pluma.exe</code> e abra por ali: ele guarda seus dados na pasta <code>pluma-data</code>, ao lado dele.</p>
+        <p>O Pluma ainda não se atualiza sozinho. Para atualizar, feche o Pluma e troque o <code>Pluma.exe</code> pelo novo; seus dados continuam lá. Para apagar, exclua a pasta.</p>
+      </details>
+      <details>
+        <summary>Para onde vão os meus dados?</summary>
+        <p>Histórico, favoritos e senhas ficam no seu PC. O Pluma não tem conta nem servidor próprio.</p>
+        <p>As páginas são mostradas pelo WebView2, o motor da Microsoft que também é usado no Edge. Ele segue as regras de privacidade da Microsoft.</p>
+      </details>
+      <details>
+        <summary>Ele não abriu no meu PC</summary>
+        <p>O Pluma precisa do WebView2, que já vem no Windows 11 e em quase todo Windows 10. Se faltar, instale pelo <a href="https://developer.microsoft.com/pt-br/microsoft-edge/webview2/">site da Microsoft</a>. Não há versão para Mac, Linux ou celular.</p>
+      </details>
+    </div>
+  </section>
+
+  <footer>
+    <div class="faixa">
+      <span class="marca"><img src="img/logo.svg" alt="" width="24" height="24">Pluma {{VERSAO}}</span>
+      <a href="https://github.com/MuriloMFS/pluma/releases">Todas as versões</a>
+      <a href="https://github.com/MuriloMFS/pluma/security">Avisar sobre uma falha</a>
+    </div>
+  </footer>
+</body>
+</html>

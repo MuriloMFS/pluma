@@ -1,0 +1,31 @@
+# compilação
+/target/
+/dist/
+*.exe
+*.dll
+*.pdb
+*.zip
+
+# dados de navegação: histórico, cookies, senhas, sessão
+pluma-data/
+*.dat
+session*.json
+*.bak
+*.log
+
+# segredos
+.env*
+*.key
+*.pem
+*.pfx
+*.p12
+
+# anotações de uso e ferramentas locais
+ANOTACOES*.md
+PLANO*.md
+.claude/
+.vscode/
+
+# página montada
+/site/pronto/
+node_modules/

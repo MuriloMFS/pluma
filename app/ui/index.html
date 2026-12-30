@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark light">
+<title>Pluma</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<header id="band">
+  <div id="tabstrip">
+    <button id="ws-btn" class="ws-btn" aria-haspopup="menu"></button>
+    <div id="tabs" role="tablist" aria-orientation="horizontal"></div>
+    <button id="btn-newtab" class="newtab" data-i18n-label="newTabKey"></button>
+    <div class="drag-fill"></div>
+    <div class="winbtns">
+      <button id="win-min" class="winbtn" data-i18n-label="minimize">&#xE921;</button>
+      <button id="win-max" class="winbtn" data-i18n-label="maximize">&#xE922;</button>
+      <button id="win-close" class="winbtn close" data-i18n-label="closeWindow">&#xE8BB;</button>
+    </div>
+  </div>
+  <div id="toolbar" role="toolbar">
+    <button id="btn-back" class="tbtn" data-i18n-label="back"></button>
+    <button id="btn-forward" class="tbtn" data-i18n-label="forward"></button>
+    <button id="btn-reload" class="tbtn" data-i18n-label="reload"></button>
+    <div id="omni-wrap">
+      <button id="omni-engine" class="engine-btn" aria-haspopup="menu"></button>
+      <span id="omni-icon" aria-hidden="true"></span>
+      <input id="omnibox" type="text" spellcheck="false" autocomplete="off" role="combobox"
+             aria-expanded="false" aria-controls="suggest" aria-autocomplete="list" data-i18n-label="address">
+      <button id="btn-popup" class="shield" aria-haspopup="menu" hidden></button>
+      <button id="btn-reader" class="shield" hidden></button>
+      <button id="btn-star" class="shield star" hidden></button>
+      <button id="btn-shield" class="shield" aria-haspopup="menu"><span class="badge" id="shield-count"></span></button>
+    </div>
+    <button id="btn-downloads" class="tbtn" aria-haspopup="dialog" hidden></button>
+    <button id="btn-split" class="tbtn" aria-haspopup="menu"></button>
+    <button id="btn-memory" class="tbtn" data-i18n-label="memoryManager"><span class="badge" id="sleep-count"></span></button>
+    <button id="btn-menu" class="tbtn" aria-haspopup="menu" data-i18n-label="menu"></button>
+  </div>
+  <nav id="bookmarks-bar" hidden></nav>
+  <div id="prompt" role="region" aria-live="polite" hidden></div>
+  <div id="infobar" role="status" aria-live="polite" hidden><span id="infobar-text"></span><button id="infobar-close" class="tbtn small" data-i18n-label="close"></button></div>
+</header>
+
+<div id="overlay" hidden>
+  <img id="backdrop" alt="">
+  <div id="dim"></div>
+
+  <section id="ntp">
+    <div class="ntp-logo"><span id="ntp-mark"></span><span class="word">pluma</span></div>
+    <div class="ntp-search" id="ntp-box">
+      <button id="ntp-engine" class="engine-btn" aria-haspopup="menu"></button>
+      <input id="ntp-input" type="text" spellcheck="false" autocomplete="off" role="combobox" aria-controls="suggest" aria-autocomplete="list" data-i18n-placeholder="omniPlaceholder" data-i18n-label="omniPlaceholder">
+    </div>
+    <div id="ntp-sites" role="list"></div>
+    <div id="ntp-private" hidden></div>
+    <div id="ntp-foot" hidden></div>
+  </section>
+
+  <section id="internal"></section>
+
+  <ul id="suggest" role="listbox"></ul>
+
+  <div id="peek-bar" role="toolbar">
+    <span id="peek-url"></span>
+    <button id="peek-open" data-i18n="peekOpen"></button>
+    <button id="peek-close" class="tbtn small" data-i18n-label="close"></button>
+  </div>
+
+  <section id="palette" class="panel" role="dialog" aria-modal="true" data-i18n-aria="commandPalette">
+    <input id="palette-input" type="text" spellcheck="false" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list">
+    <ul id="palette-list" role="listbox"></ul>
+    <div class="hint" data-i18n="paletteHint"></div>
+  </section>
+
+  <section id="welcome" class="panel" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+    <h2 id="welcome-title"></h2>
+    <ul class="tips" id="welcome-tips"></ul>
+    <div class="actions"><span class="lang-pick" id="welcome-lang"><button data-lang="pt-BR">Português</button><button data-lang="en-US">English</button></span><span class="spacer"></span><button id="welcome-ok" class="primary"></button></div>
+  </section>
+
+  <section id="memory-panel" class="panel" role="dialog" aria-modal="true" aria-labelledby="memory-title">
+    <h2 id="memory-title" data-i18n="memoryManager"></h2>
+    <div class="stats" id="memory-stats"></div>
+    <p class="explain" id="memory-explain"></p>
+    <div class="actions">
+      <button id="btn-sleep-all" class="primary" data-i18n="sleepInactive"></button>
+      <button class="close-panel" data-i18n="close"></button>
+    </div>
+  </section>
+
+  <section id="restore-panel" class="panel" role="dialog" aria-modal="true" aria-labelledby="restore-title"></section>
+  <section id="ask-panel" class="panel" role="dialog" aria-modal="true" aria-labelledby="ask-title"></section>
+  <section id="clear-panel" class="panel" role="dialog" aria-modal="true"></section>
+
+  <section id="workspace-form" class="panel" role="dialog" aria-modal="true" aria-labelledby="ws-title">
+    <h2 id="ws-title"></h2>
+    <input id="ws-name" type="text" maxlength="40" data-i18n-placeholder="workspaceName">
+    <div id="ws-icons" role="radiogroup"></div>
+    <div id="ws-kind">
+      <label><input type="checkbox" id="ws-isolated"> <span><b data-i18n="isolatedTitle"></b><small data-i18n="isolatedHint"></small></span></label>
+      <label><input type="checkbox" id="ws-private"> <span><b data-i18n="privateTitle"></b><small data-i18n="privateHint"></small></span></label>
+    </div>
+    <div class="actions">
+      <button id="ws-delete" class="danger" data-i18n="deleteWorkspace"></button>
+      <span class="spacer"></span>
+      <button class="close-panel" data-i18n="cancel"></button>
+      <button id="ws-save" class="primary" data-i18n="save"></button>
+    </div>
+  </section>
+</div>
+
+<div id="menu" role="menu" hidden></div>
+<div id="dl-panel" role="dialog" hidden></div>
+<div id="bm-menus"></div>
+<form id="bm-edit" role="dialog" aria-labelledby="bm-edit-title" hidden>
+  <h2 id="bm-edit-title"></h2>
+  <label><span data-i18n="bmName"></span><input id="bm-name" type="text" spellcheck="false" autocomplete="off"></label>
+  <label id="bm-url-row"><span data-i18n="bmUrl"></span><input id="bm-url" type="text" spellcheck="false" autocomplete="off"></label>
+  <label id="bm-folder-row"><span data-i18n="bmFolder"></span><select id="bm-folder"></select></label>
+  <div class="actions"><button type="button" id="bm-remove"></button><span class="spacer"></span><button type="submit" class="primary" data-i18n="done"></button></div>
+</form>
+<script>/*JS*/</script>
+</body>
+</html>

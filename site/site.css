@@ -1,0 +1,63 @@
+:root {
+  --verde: #173f31; --verde-claro: #2f6b53; --creme: #eee8d8;
+  --fundo: #fff; --painel: #f0f4f2; --texto: #17211d; --texto-2: #4d5b55; --linha: #cfd9d4; --link: #1d6148;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --fundo: #111614; --painel: #19211d; --texto: #e6ece9; --texto-2: #a5b3ac; --linha: #33403a; --link: #8fd0b4; }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--fundo); color: var(--texto); font: 1.0625rem/1.6 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+.faixa { width: min(100% - 2.5rem, 70rem); margin-inline: auto; }
+a { color: var(--link); text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+h1, h2 { font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; font-weight: 600; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.3rem, 6vw, 4.1rem); line-height: 1.06; letter-spacing: -.025em; max-width: 17ch; }
+h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); line-height: 1.15; letter-spacing: -.015em; }
+.pular { position: absolute; left: -99rem; }
+.pular:focus { left: 1rem; top: 1rem; z-index: 1; padding: .5rem 1rem; background: var(--creme); color: var(--verde); }
+
+/* abertura: verde da marca; a foto passa da borda de baixo */
+.abertura { position: relative; z-index: 0; color: var(--creme); }
+.abertura::before { content: ""; position: absolute; inset: 0 0 7rem; background: var(--verde); z-index: -1; }
+.topo { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem 2rem; padding-block: 1.25rem; }
+.topo nav { display: flex; gap: 1.5rem; }
+.topo a { color: inherit; text-decoration: none; padding-block: .35rem; }
+.topo a:hover { text-decoration: underline; }
+.marca { display: inline-flex; align-items: center; gap: .6rem; font-weight: 600; font-size: 1.15rem; }
+.chamada { padding-block: clamp(2.5rem, 7vw, 5rem) 3rem; }
+.resumo { max-width: 36rem; font-size: 1.2rem; margin: 1.5rem 0 2rem; }
+.acao { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin: 0; font-size: .95rem; line-height: 1.45; }
+.botao { background: var(--creme); color: var(--verde); font-weight: 600; font-size: 1.1rem; padding: .95rem 1.6rem; border-radius: 10px; text-decoration: none; }
+.botao:hover { background: #fff; }
+.foto { margin-block: 0; }
+.foto img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid #0c241b; box-shadow: 0 18px 40px rgb(10 30 22 / .28); }
+
+.dupla { display: grid; grid-template-columns: 1fr 1.25fr; gap: 2.5rem clamp(2rem, 6vw, 5rem); align-items: start; padding-block: clamp(4rem, 9vw, 7rem); }
+.dupla > * { min-width: 0; }
+.dupla p { max-width: 38rem; }
+table { width: 100%; border-collapse: collapse; }
+caption { text-align: left; font-weight: 600; padding-bottom: .75rem; }
+tbody th, tbody td { padding: .85rem 0; border-top: 1px solid var(--linha); font-weight: 400; text-align: left; }
+tbody td { text-align: right; white-space: nowrap; padding-left: 1rem; font-variant-numeric: tabular-nums; }
+.nosso th, .nosso td { font-weight: 600; color: var(--link); }
+tfoot td { border-top: 1px solid var(--linha); padding-top: .85rem; font-size: .9rem; color: var(--texto-2); }
+
+.recursos { background: var(--painel); padding-block: clamp(3.5rem, 8vw, 6rem); }
+dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 2.25rem 3rem; margin: 2.5rem 0 0; }
+dt { font-weight: 600; font-size: 1.15rem; }
+dd { margin: .35rem 0 0; color: var(--texto-2); }
+
+details { border-top: 1px solid var(--linha); padding-block: 1rem; }
+details:last-child { border-bottom: 1px solid var(--linha); }
+summary { cursor: pointer; font-weight: 600; font-size: 1.1rem; }
+pre { margin: 0; padding: .8rem 1rem; background: var(--painel); border-radius: 8px; white-space: pre-wrap; overflow-wrap: anywhere; }
+code { font: .92em/1.5 "Cascadia Mono", Consolas, monospace; }
+
+footer { background: var(--verde); color: var(--creme); padding-block: 1.75rem; }
+footer .faixa { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 2rem; }
+footer .marca { margin-right: auto; }
+footer a { color: inherit; }
+@media (max-width: 50rem) { .dupla { grid-template-columns: 1fr; } }

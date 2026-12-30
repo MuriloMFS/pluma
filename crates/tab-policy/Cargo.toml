@@ -1,0 +1,7 @@
+[package]
+name = "tab-policy"
+description = "Motor de políticas de ciclo de vida de abas do Pluma (independente do motor web)."
+version.workspace = true
+edition.workspace = true
+
+[dependencies]

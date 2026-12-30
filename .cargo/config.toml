@@ -1,0 +1,9 @@
+# Vale para todas as compilações, aqui e no GitHub.
+[target.x86_64-pc-windows-msvc]
+rustflags = [
+    # Leva a biblioteca do Visual C++ dentro do .exe: sem isto o Pluma não abre num PC que não a tenha
+    # (VCRUNTIME140.dll) e carregaria uma cópia qualquer que estivesse na mesma pasta.
+    "-C", "target-feature=+crt-static",
+    # DLLs ligadas ao .exe só vêm da pasta do Windows, nunca da pasta de onde ele roda (ex.: Downloads).
+    "-C", "link-arg=/DEPENDENTLOADFLAG:0x800",
+]

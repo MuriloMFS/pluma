@@ -1,0 +1,42 @@
+# Monta a página de download e publica no GitHub Pages.
+# Roda depois de cada versão publicada, ou à mão (aba Actions > Run workflow).
+name: Publicar página
+on:
+  workflow_run:
+    workflows: ["Publicar versão"]
+    types: [completed]
+  workflow_dispatch:
+permissions: {}
+concurrency: { group: pagina, cancel-in-progress: false }
+
+jobs:
+  montar:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: { contents: read }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { ref: main, persist-credentials: false }
+      - name: Baixa a versão publicada e confere o arquivo
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          mkdir baixado
+          tag="$(gh release view --json tagName -q .tagName)"
+          gh release download "$tag" -p Pluma.exe -p SHA256SUMS -D baixado
+          (cd baixado && sha256sum -c SHA256SUMS)
+          node site/montar.mjs "$tag" baixado/Pluma.exe
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with: { path: site/pronto }
+
+  publicar:
+    needs: montar
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: { pages: write, id-token: write }
+    environment: { name: github-pages, url: "${{ steps.pagina.outputs.page_url }}" }
+    steps:
+      - id: pagina
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
